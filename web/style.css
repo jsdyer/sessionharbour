@@ -4,3 +4,11 @@
 .task-links a { color: inherit; text-decoration: underline; text-underline-offset: .18em; font: inherit; }
 .task-links a:first-child { font-weight: bold; }
 h1 { overflow-wrap: anywhere; }
+
+/* Native file fields and long imported domains can otherwise widen the grid. */
+.import > *, .filters > * { min-width: 0; }
+#file { display: block; width: 100%; }
+.tab small, #status { overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .stats { flex-wrap: wrap; gap: .7rem clamp(.75rem, 7vw, 3rem); }
+}

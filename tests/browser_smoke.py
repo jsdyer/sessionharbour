@@ -20,7 +20,16 @@ def main():
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.on("request",lambda r:requests.append(r.url))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                for width in (360,320):
+                    page.set_viewport_size({"width":width,"height":844})
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    assert page.evaluate("document.getElementById('file').getBoundingClientRect().right <= innerWidth")
+                page.locator(".import summary").click()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator(".import summary").click()
                 page.locator("#sample").click()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.set_viewport_size({"width":1280,"height":1000})
                 assert page.locator("#total").inner_text()=="6"
                 assert page.locator("#unique").inner_text()=="5"
                 page.locator("#dedupe").check()

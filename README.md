@@ -36,6 +36,8 @@ Parser and limits: `web/model.mjs`. UI and display batch size: `web/app.mjs`. Ad
 
 No API key, server, scheduled collection or collector watchdog target is required. The optional exporter is installable only by choice; using the main browser app requires no extension.
 
+The import controls fit the phone viewport even when the browser supplies a wide file chooser. Opening the paste field and selecting a session file keep both inputs on the device.
+
 ## Build and publish
 
 ```bash
